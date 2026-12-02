@@ -1,0 +1,140 @@
+{
+  "planHash": "e15658fdb164f7bc026e658bfaa8c058498c54877addbd9a3f6ddbd89af35555",
+  "phase": "baseline",
+  "recordedAtUtc": "2026-12-02T15:26:35.9401111Z",
+  "retryCount": 0,
+  "resetBaseline": false,
+  "complete": true,
+  "result": {
+    "setupSucceeded": true,
+    "setupDurationMs": 0,
+    "setupFailureOutput": null,
+    "assertions": [
+      {
+        "name": "tsc-no-emit",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "",
+        "durationMs": 15526
+      },
+      {
+        "name": "tests-pass",
+        "kind": "process",
+        "verificationMethod": "test-results",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\r\n\u003E schola-student-planner@0.1.0 test\r\n\u003E vitest run --maxWorkers=1 --minWorkers=1\r\n\r\n\r\n\u001B[1m\u001B[46m RUN \u001B[49m\u001B[22m \u001B[36mv3.2.7 \u001B[39m\u001B[90mC:/Users/moklet/OneDrive/Documents/schola/schola\u001B[39m\r\n\r\n \u001B[32m\u2713\u001B[39m lib/utils.test.ts \u001B[2m(\u001B[22m\u001B[2m9 tests\u001B[22m\u001B[2m)\u001B[22m\u001B[32m 117\u001B[2mms\u001B[22m\u001B[39m\r\n \u001B[32m\u2713\u001B[39m lib/planner-storage.test.ts \u001B[2m(\u001B[22m\u001B[2m6 tests\u001B[22m\u001B[2m)\u001B[22m\u001B[32m 11\u001B[2mms\u001B[22m\u001B[39m\r\n \u001B[32m\u2713\u001B[39m lib/demo-auth.test.ts \u001B[2m(\u001B[22m\u001B[2m2 tests\u001B[22m\u001B[2m)\u001B[22m\u001B[32m 5\u001B[2mms\u001B[22m\u001B[39m\r\n\r\n\u001B[2m Test Files \u001B[22m \u001B[1m\u001B[32m3 passed\u001B[39m\u001B[22m\u001B[90m (3)\u001B[39m\r\n\u001B[2m      Tests \u001B[22m \u001B[1m\u001B[32m17 passed\u001B[39m\u001B[22m\u001B[90m (17)\u001B[39m\r\n\u001B[2m   Start at \u001B[22m 22:26:30\r\n\u001B[2m   Duration \u001B[22m 4.31s\u001B[2m (transform 772ms, setup 0ms, collect 831ms, tests 133ms, environment 1ms, prepare 714ms)\u001B[22m\r\n\r\n",
+        "durationMs": 7564,
+        "testResults": {
+          "testFramework": "vitest",
+          "runnerDetectedFrom": "package_json",
+          "testsTotal": 17,
+          "testsPassed": 17,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "parseFailed": false
+        }
+      },
+      {
+        "name": "dev-server-serves-home",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n\u003C!DOCTYPE html\u003E\u003Chtml lang=\u0022id\u0022 class=\u0022__variable_673c6b\u0022\u003E\u003Chead\u003E\u003Cmeta charSet=\u0022utf-8\u0022/\u003E\u003Cmeta name=\u0022viewport\u0022 content=\u0022width=device-width, initial-scale=1\u0022/\u003E\u003Clink rel=\u0022preload\u0022 as=\u0022image\u0022 imageSrcSet=\u0022/_next/image?url=%2Fimages%2Fschola-brand.png\u0026amp;w=256\u0026amp;q=75 1x, /_next/image?url=%2Fimages%2Fschola-brand.png\u0026amp;w=640\u0026amp;q=75 2x\u0022 fetchPriority=\u0022high\u0022/\u003E\u003Clink rel=\u0022stylesheet\u0022 href=\u0022/_next/static/css/app/layout.css?v=1796225195759\u0022 data-precedence=\u0022next_static/css/app/layout.css\u0022/\u003E\u003Clink rel=\u0022preload\u0022 as=\u0022script\u0022 fetchPriority=\u0022low\u0022 href=\u0022/_next/static/chunks/webpack.js?v=1796225195759\u0022/\u003E\u003Cscript src=\u0022/_next/static/chunks/main-app.js?v=1796225195759\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/app-pages-internals.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/app/page.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/app/layout.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Ctitle\u003ESchola \u2014 Student Planner\u003C/title\u003E\u003Cmeta name=\u0022description\u0022 content=\u0022Atur jadwal pelajaran, tugas, dan fokus belajarmu dalam satu tempat.\u0022/\u003E\u003Cscript src=\u0022/_next/static/chunks/polyfills.js\u0022 noModule=\u0022\u0022\u003E\u003C/script\u003E\u003C/head\u003E\u003Cbody class=\u0022antialiased m-0 p-0 selection:bg-[#052948] selection:text-white\u0022\u003E\u003Cdiv class=\u0022h-screen w-screen bg-[#F7FAFC]\u0022\u003E\u003C/div\u003E\u003Cdiv class=\u0022splash-overlay fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#F7FAFC]\u0022\u003E\u003Cdiv class=\u0022splash-brand\u0022\u003E\u003Cimg alt=\u0022Schola\u0022 fetchPriority=\u0022high\u0022 width=\u0022220\u0022 height=\u002290\u0022 decoding=\u0022async\u0022 data-nimg=\u00221\u0022 class=\u0022h-auto w-[190px] sm:w-[220px]\u0022 style=\u0022color:transparent\u0022 srcSet=\u0022/_next/image?url=%2Fimages%2Fschola-brand.png\u0026amp;w=256\u0026amp;q=75 1x, /_next/image?url=%2Fimages%2Fschola-brand.png\u0026amp;w=640\u0026amp;q=75 2x\u0022 src=\u0022/_next/image?url=%2Fimages%2Fschola-brand.png\u0026amp;w=640\u0026amp;q=75\u0022/\u003E\u003C/div\u003E\u003Cp class=\u0022mt-5 text-sm font-semibold tracking-wide text-[#4D687D]\u0022\u003ERencanakan. Fokus. Berhasil.\u003C/p\u003E\u003Cdiv class=\u0022mt-6 flex items-center gap-1.5\u0022 aria-hidden=\u0022true\u0022\u003E\u003Cspan class=\u0022splash-dot [animation-delay:0ms]\u0022\u003E\u003C/span\u003E\u003Cspan class=\u0022splash-dot [animation-delay:140ms]\u0022\u003E\u003C/span\u003E\u003Cspan class=\u0022splash-dot [animation-delay:280ms]\u0022\u003E\u003C/span\u003E\u003C/div\u003E\u003Cspan class=\u0022sr-only\u0022 role=\u0022status\u0022\u003EMemuat Schola\u003C/span\u003E\u003C/div\u003E\u003Cscript src=\u0022/_next/static/chunks/webpack.js?v=1796225195759\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript\u003E(self.__next_f=self.__next_f||[]).push([0]);self.__next_f.push([2,null])\u003C/script\u003E\u003Cscript\u003Eself.__next_f.push([1,\u00221:HL[\\\u0022/_next/static/css/app/layout.css?v=1796225195759\\\u0022,\\\u0022style\\\u0022]\\n0:D{\\\u0022name\\\u0022:\\\u0022r2\\\u0022,\\\u0022env\\\u0022:\\\u0022Server\\\u0022}\\n\u0022])\u003C/script\u003E\u003Cscript\u003Eself.__next_f.push([1,\u00222:I[\\\u0022(app-pages-browser)/./node_modules/next/dist/client/components/app-router.js\\\u0022,[\\\u0022app-pages-internals\\\u0022,\\\u0022static/chunks/app-pages-internals.js\\\u0022],\\\u0022\\\u0022]\\n5:I[\\\u0022(app-pages-browser)/./components/PlannerApp.tsx\\\u0022,[\\\u0022app/page\\\u0022,\\\u0022static/chunks/app/page.js\\\u0022],\\\u0022default\\\u0022]\\n7:I[\\\u0022(app-pages-browser)/./node_modules/next/dist/client/components/layout-router.js\\\u0022,[\\\u0022app-pages-internals\\\u0022,\\\u0022static/chunks/app-pages-internals.js\\\u0022],\\\u0022\\\u0022]\\n8:I[\\\u0022(app-pages-browser)/./node_modules/next/dist/client/components/render-from-template-context.js\\\u0022,[\\\u0022app-pages-internals\\\u0022,\\\u0022static/chunks/app-pages-internals.js\\\u0022],\\\u0022\\\u0022]\\na:I[\\\u0022(app-pages-browser)/./components/layout/SplashScreen.tsx\\\u0022,[\\\u0022app/layout\\\u0022,\\\u0022static/chunks/app/layout.js\\\u0022],\\\u0022default\\\u0022]\\nd:I[\\\u0022(app-pages-browser)/./node_modules/next/dist/client/components/error-boundary.js\\\u0022,[\\\u0022app-pages-internals\\\u0022,\\\u0022static/chunks/app-pages-internals.js\\\u0022],\\\u0022\\\u0022]\\n3:D{\\\u0022name\\\u0022:\\\u0022\\\u0022,\\\u0022env\\\u0022:\\\u0022Server\\\u0022}\\n4:D{\\\u0022name\\\u0022:\\\u0022Home\\\u0022,\\\u0022env\\\u0022:\\\u0022Server\\\u0022}\\n4:[\\\u0022$\\\u0022,\\\u0022$L5\\\u0022,null,{}]\\n6:D{\\\u0022name\\\u0022:\\\u0022RootLayout\\\u0022,\\\u0022env\\\u0022:\\\u0022Server\\\u0022}\\n9:D{\\\u0022name\\\u0022:\\\u0022NotFound\\\u0022,\\\u0022env\\\u0022:\\\u0022Server\\\u0022}\\n9:[[\\\u0022$\\\u0022,\\\u0022title\\\u0022,null,{\\\u0022children\\\u0022:\\\u0022404: This page could not be found.\\\u0022}],[\\\u0022$\\\u0022,\\\u0022div\\\u0022,null,{\\\u0022style\\\u0022:{\\\u0022fontFamily\\\u0022:\\\u0022system-ui,\\\\\\\u0022Segoe UI\\\\\\\u0022,Roboto,Helvetica,Arial,sans-serif,\\\\\\\u0022Apple Color Emoji\\\\\\\u0022,\\\\\\\u0022Segoe UI Emoji\\\\\\\u0022\\\u0022,\\\u0022height\\\u0022:\\\u0022100vh\\\u0022,\\\u0022textAlign\\\u0022:\\\u0022center\\\u0022,\\\u0022display\\\u0022:\\\u0022flex\\\u0022,\\\u0022flexDirection\\\u0022:\\\u0022column\\\u0022,\\\u0022alignItems\\\u0022:\\\u0022center\\\u0022,\\\u0022justifyContent\\\u0022:\\\u0022center\\\u0022},\\\u0022children\\\u0022:[\\\u0022$\\\u0022,\\\u0022div\\\u0022,null,{\\\u0022children\\\u0022:[[\\\u0022$\\\u0022,\\\u0022style\\\u0022,null,{\\\u0022dangerouslySetI\n\u2026[truncated]",
+        "durationMs": 529
+      }
+    ],
+    "executions": [
+      {
+        "source": "tsc-no-emit",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npx.CMD",
+        "args": [
+          "tsc",
+          "--noEmit"
+        ],
+        "cwd": "C:\\Users\\moklet\\OneDrive\\Documents\\schola\\schola",
+        "env": {
+          "NODE_OPTIONS": "--max-old-space-size=512"
+        },
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": null,
+        "nodeVersion": null,
+        "packageManager": null,
+        "packageManagerExecutable": null,
+        "packageManagerVersion": null,
+        "cleanup": {
+          "RootProcessId": 33380,
+          "Completed": true,
+          "ProcessesObserved": 7,
+          "ProcessesTerminated": 0,
+          "Failure": null
+        }
+      },
+      {
+        "source": "tests-pass",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "test",
+          "--",
+          "--maxWorkers=1",
+          "--minWorkers=1"
+        ],
+        "cwd": "C:\\Users\\moklet\\OneDrive\\Documents\\schola\\schola",
+        "env": {
+          "NODE_OPTIONS": "--max-old-space-size=512"
+        },
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v20.20.2",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "10.8.2",
+        "cleanup": {
+          "RootProcessId": 37752,
+          "Completed": true,
+          "ProcessesObserved": 16,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "dev-server-serves-home",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "run",
+          "dev"
+        ],
+        "cwd": "C:\\Users\\moklet\\OneDrive\\Documents\\schola\\schola",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v20.20.2",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "10.8.2",
+        "cleanup": {
+          "RootProcessId": 18856,
+          "Completed": true,
+          "ProcessesObserved": 5,
+          "ProcessesTerminated": 3,
+          "Failure": null
+        }
+      }
+    ]
+  }
+}
