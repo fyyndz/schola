@@ -83,7 +83,7 @@ export default function AppShell() {
                 <FloatingAddButton />
                 <div
                   key={page}
-                  className={`${isProfilePage ? '' : '-mt-[4.5rem]'} flex-1 pt-4 schola-grid-container playful-enter sm:pt-5 ${
+                  className={`relative z-10 ${isProfilePage ? '' : '-mt-[4.5rem]'} flex-1 pt-4 schola-grid-container playful-enter sm:pt-5 ${
                     isProfilePage ? 'pb-4 xl:pb-2' : 'pb-3'
                   }`}
                 >

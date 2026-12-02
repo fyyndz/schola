@@ -70,10 +70,11 @@ export default function TasksPage() {
             <button
               key={f.key}
               onClick={() => setTaskFilter(f.key)}
-              className={`px-4 py-2 rounded-full text-xs font-extrabold transition-all ${
+              aria-pressed={taskFilter === f.key}
+              className={`rounded-full border px-4 py-2 text-xs font-extrabold transition-all ${
                 taskFilter === f.key
-                  ? 'bg-[#052948] text-white shadow-xs'
-                  : 'bg-white text-[#4D687D] border border-[#B3B9BF]/50 hover:bg-slate-50'
+                  ? 'border-[#052948]/20 bg-[#052948]/10 text-[#052948] shadow-xs'
+                  : 'border-[#B3B9BF]/50 bg-white text-[#4D687D] hover:border-[#052948]/20 hover:bg-[#052948]/10 hover:text-[#052948]'
               }`}
             >
               {f.label}
@@ -147,7 +148,8 @@ export default function TasksPage() {
                       e.stopPropagation();
                       toggleTaskDone(task.id);
                     }}
-                    aria-label="Tandai selesai"
+                    aria-label={task.completed ? 'Tandai belum selesai' : 'Tandai selesai'}
+                    title={task.completed ? 'Tandai belum selesai' : 'Tandai selesai'}
                     className={`mt-0.5 sm:mt-0 w-6 h-6 rounded-xl border-2 flex items-center justify-center shrink-0 transition-all ${
                       task.completed
                         ? 'bg-[#052948] border-[#052948] text-white'
@@ -182,6 +184,15 @@ export default function TasksPage() {
                           {task.customLabel}
                         </span>
                       )}
+                      <span
+                        className={`rounded-full border px-2.5 py-0.5 text-[11px] font-extrabold ${
+                          task.completed
+                            ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
+                            : 'border-sky-200 bg-sky-50 text-sky-800'
+                        }`}
+                      >
+                        {task.completed ? 'Selesai' : 'Belum selesai'}
+                      </span>
                       <span className={`text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border ${dl.badgeClass}`}>
                         ⏳ {dl.text}
                       </span>

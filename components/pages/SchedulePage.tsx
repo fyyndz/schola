@@ -1,6 +1,6 @@
 'use client';
 
-import { Plus, X } from 'lucide-react';
+import { ChevronDown, Plus, X } from 'lucide-react';
 import { usePlanner } from '@/context/PlannerContext';
 import { DAYS, SEMESTERS, TODAY_DAY_NAME } from '@/lib/constants';
 import { getDynamicStyles } from '@/lib/utils';
@@ -18,21 +18,29 @@ export default function SchedulePage() {
             Atur jam mulai dan jam selesai secara bebas sesuai kebutuhan
           </p>
         </div>
-        <div className="flex items-center gap-2">
-          <select
-            value={selectedSemester}
-            onChange={(e) => changeSemester(e.target.value)}
-            className="px-4 py-2.5 rounded-full bg-white border border-[#B3B9BF]/60 text-xs font-extrabold text-[#052948] shadow-2xs focus:border-[#052948] focus:outline-none"
-          >
-            {SEMESTERS.map((s) => (
-              <option key={s} value={s}>
-                Semester {s}
-              </option>
-            ))}
-          </select>
+        <div className="flex w-full items-center gap-2 sm:w-auto">
+          <div className="relative min-w-0 flex-1 sm:flex-none">
+            <select
+              value={selectedSemester}
+              onChange={(e) => changeSemester(e.target.value)}
+              aria-label="Pilih semester jadwal"
+              className="w-full appearance-none rounded-full border border-[#B3B9BF]/45 bg-white py-2.5 pl-4 pr-11 text-xs font-extrabold text-[#052948] shadow-2xs transition-colors hover:border-[#B3B9BF]/60 hover:bg-slate-100 focus:border-[#B3B9BF]/60 focus:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#052948]/30 sm:w-auto sm:min-w-[190px]"
+            >
+              {SEMESTERS.map((s) => (
+                <option key={s} value={s}>
+                  Semester {s}
+                </option>
+              ))}
+            </select>
+            <ChevronDown
+              aria-hidden="true"
+              className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#052948]"
+            />
+          </div>
           <button
             onClick={() => openModal('addScheduleModal')}
-            className="px-4 py-2.5 rounded-full bg-[#052948] hover:bg-[#4D687D] text-white text-xs font-extrabold shadow-sm flex items-center gap-1.5"
+            title="Tambah jadwal pelajaran"
+            className="shrink-0 rounded-full bg-[#052948] px-4 py-2.5 text-xs font-extrabold text-white shadow-sm transition-colors hover:bg-slate-100 hover:text-[#052948] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#052948]/30 flex items-center gap-1.5"
           >
             <Plus className="w-4 h-4" />
             <span>Jadwal</span>

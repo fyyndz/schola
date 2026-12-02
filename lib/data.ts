@@ -1,4 +1,5 @@
 import { HOUR_MS } from './constants';
+import { formatReminderTime } from './utils';
 import type {
   CalendarEvents,
   Reminder,
@@ -68,8 +69,36 @@ export const initialCalendarEvents: CalendarEvents = {
   '2026-11-28': [{ title: 'Tryout UTBK Internal', time: '07:30 - 11:00', type: 'Ujian', colorHex: '#791A0A' }],
 };
 
-export const initialReminders: Reminder[] = [
-  { id: 1, label: 'Deadline Besok!', title: 'Latihan Soal Integral & Matriks', time: 'Besok • 07:00 WIB', scheduledAt: '2026-11-20T07:00', leadValue: 1, leadUnit: 'days', repeat: 'once', repeatDays: [], note: 'Kumpulkan di meja Pak Hendra sebelum jam pertama.', colorHex: '#791A0A', done: false },
-  { id: 2, label: 'Jadwal Besok', title: 'Praktikum Kimia & Biologi', time: 'Besok • 07:30 WIB', scheduledAt: '2026-11-20T07:30', leadValue: 30, leadUnit: 'minutes', repeat: 'once', repeatDays: [], note: 'Jangan lupa bawa jas lab dan buku laporan praktikum.', colorHex: '#7C3AED', done: false },
-  { id: 3, label: 'Pengingat Rutin', title: 'Review Catatan Belajar Malam', time: 'Setiap Hari • 19:30 WIB', scheduledAt: '2026-11-19T19:30', leadValue: 0, leadUnit: 'minutes', repeat: 'daily', repeatDays: [], note: 'Sesi fokus 45 menit sebelum istirahat malam.', colorHex: '#052948', done: false },
-];
+function toLocalDateTimeValue(date: Date): string {
+  const pad = (value: number) => String(value).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
+
+export function createInitialReminders(now: Date = new Date()): Reminder[] {
+  const tomorrowMorning = new Date(now);
+  tomorrowMorning.setDate(tomorrowMorning.getDate() + 1);
+  tomorrowMorning.setHours(7, 0, 0, 0);
+
+  const tomorrowLab = new Date(tomorrowMorning);
+  tomorrowLab.setMinutes(30);
+
+  const eveningReview = new Date(now);
+  eveningReview.setHours(19, 30, 0, 0);
+  if (eveningReview <= now) eveningReview.setDate(eveningReview.getDate() + 1);
+
+  const reminder = (date: Date) => {
+    const scheduledAt = toLocalDateTimeValue(date);
+    return { scheduledAt, time: formatReminderTime(scheduledAt) };
+  };
+  const deadline = reminder(tomorrowMorning);
+  const lab = reminder(tomorrowLab);
+  const review = reminder(eveningReview);
+
+  return [
+    { id: 1, label: 'Deadline Besok!', title: 'Latihan Soal Integral & Matriks', ...deadline, leadValue: 1, leadUnit: 'days', repeat: 'once', repeatDays: [], note: 'Kumpulkan di meja Pak Hendra sebelum jam pertama.', colorHex: '#791A0A', done: false },
+    { id: 2, label: 'Jadwal Besok', title: 'Praktikum Kimia & Biologi', ...lab, leadValue: 30, leadUnit: 'minutes', repeat: 'once', repeatDays: [], note: 'Jangan lupa bawa jas lab dan buku laporan praktikum.', colorHex: '#7C3AED', done: false },
+    { id: 3, label: 'Pengingat Rutin', title: 'Review Catatan Belajar Malam', ...review, leadValue: 0, leadUnit: 'minutes', repeat: 'daily', repeatDays: [], note: 'Sesi fokus 45 menit sebelum istirahat malam.', colorHex: '#052948', done: false },
+  ];
+}
+
+export const initialReminders = createInitialReminders();

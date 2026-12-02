@@ -36,5 +36,5 @@ components/
 - Variabel global JS → satu `PlannerContext` (`usePlanner()`).
 - Tailwind CDN → Tailwind terpasang; `shadow-xs/2xs`, `backdrop-blur-xs`, `scale-98`, opacity `/8` & `/12`, animasi `pop` & `pulse-slow` didaftarkan di `tailwind.config.ts`.
 - Perbaikan kecil: tag penutup tombol filter pada halaman Tugas yang hilang di HTML asli; tombol Pomodoro "Mulai" setelah sesi selesai kini mereset ke 25:00.
-- Tanggal "hari ini" (Kamis, 19 Nov 2026) masih konstan di `lib/constants.ts`, sama seperti desain asli.
+- Tanggal "hari ini" mengikuti tanggal lokal perangkat; pengingat contoh dibuat relatif terhadap hari ini.
 - Data masih in-memory (reset saat refresh), sama seperti versi HTML.

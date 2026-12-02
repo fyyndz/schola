@@ -267,7 +267,8 @@ export default function DashboardPage() {
                     e.stopPropagation();
                     toggleTaskDone(t.id);
                   }}
-                  aria-label="Tandai selesai"
+                  aria-label={t.completed ? 'Tandai belum selesai' : 'Tandai selesai'}
+                  title={t.completed ? 'Tandai belum selesai' : 'Tandai selesai'}
                   className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border-2 transition-all sm:h-5 sm:w-5 ${
                     t.completed
                       ? 'bg-[#052948] border-[#052948] text-white'
@@ -295,6 +296,15 @@ export default function DashboardPage() {
                         {t.customLabel}
                       </span>
                     )}
+                    <span
+                      className={`rounded-md border px-2 py-0.5 text-[10px] font-extrabold ${
+                        t.completed
+                          ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
+                          : 'border-sky-200 bg-sky-50 text-sky-800'
+                      }`}
+                    >
+                      {t.completed ? 'Selesai' : 'Belum selesai'}
+                    </span>
                     <span className={`text-[10px] font-extrabold px-2 py-0.5 rounded-md border ${dl.badgeClass}`}>
                       {dl.text}
                     </span>
